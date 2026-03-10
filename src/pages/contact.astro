@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ScrollReveal from '../components/ScrollReveal.vue';
+---
+
+<BaseLayout title="Contact" description="Get in touch with Justin Concepcion">
+  <section class="max-w-4xl mx-auto px-6 py-24">
+    <ScrollReveal client:visible>
+      <p class="font-mono text-accent text-sm mb-4">Contact</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-300 mb-6">
+        Get in touch.
+      </h1>
+      <p class="text-stone-400 text-lg max-w-xl mb-16">
+        Whether you want to talk about a project, photography, or just say hello —
+        my inbox is always open.
+      </p>
+    </ScrollReveal>
+
+    <ScrollReveal client:visible>
+      <div class="grid sm:grid-cols-2 gap-6">
+        <a
+          href="mailto:hello@justinconcepcion.com"
+          class="group block bg-charcoal-light border border-charcoal-lighter rounded-xl p-6 hover:border-accent/30 transition-all duration-300"
+        >
+          <p class="font-mono text-xs text-stone-500 mb-2">Email</p>
+          <p class="text-stone-300 group-hover:text-accent transition-colors">
+            hello@justinconcepcion.com
+          </p>
+        </a>
+
+        <a
+          href="https://github.com/justinconcepcion"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block bg-charcoal-light border border-charcoal-lighter rounded-xl p-6 hover:border-accent/30 transition-all duration-300"
+        >
+          <p class="font-mono text-xs text-stone-500 mb-2">GitHub</p>
+          <p class="text-stone-300 group-hover:text-accent transition-colors">
+            @justinconcepcion
+          </p>
+        </a>
+
+        <a
+          href="https://linkedin.com/in/justinconcepcion"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block bg-charcoal-light border border-charcoal-lighter rounded-xl p-6 hover:border-accent/30 transition-all duration-300"
+        >
+          <p class="font-mono text-xs text-stone-500 mb-2">LinkedIn</p>
+          <p class="text-stone-300 group-hover:text-accent transition-colors">
+            Justin Concepcion
+          </p>
+        </a>
+
+        <a
+          href="https://instagram.com/justinconcepcion"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block bg-charcoal-light border border-charcoal-lighter rounded-xl p-6 hover:border-accent/30 transition-all duration-300"
+        >
+          <p class="font-mono text-xs text-stone-500 mb-2">Instagram</p>
+          <p class="text-stone-300 group-hover:text-accent transition-colors">
+            @justinconcepcion
+          </p>
+        </a>
+      </div>
+    </ScrollReveal>
+  </section>
+</BaseLayout>

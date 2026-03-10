@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScrollReveal from '../../components/ScrollReveal.vue';
+
+const projects = [
+  {
+    slug: 'keybudget',
+    title: 'KeyBudget',
+    description: 'A unified personal finance dashboard with financial account integrations, OAuth2 security, and real-time portfolio tracking.',
+    tech: ['Java 21', 'Spring Boot 3', 'Vue 3', 'OAuth2', 'Plaid API', 'PostgreSQL'],
+    year: '2025 - Present',
+    featured: true,
+  },
+];
+---
+
+<BaseLayout title="Projects" description="Dev portfolio — projects by Justin Concepcion">
+  <section class="max-w-4xl mx-auto px-6 py-24">
+    <ScrollReveal client:visible>
+      <p class="font-mono text-accent text-sm mb-4">Projects</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-300 mb-12">
+        Things I've built.
+      </h1>
+    </ScrollReveal>
+
+    <div class="space-y-6">
+      {projects.map((project) => (
+        <ScrollReveal client:visible>
+          <a href={`/projects/${project.slug}`} class="block group">
+            <div class="bg-charcoal-light border border-charcoal-lighter rounded-xl p-8 hover:border-accent/30 transition-all duration-300">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  {project.featured && (
+                    <span class="inline-block font-mono text-xs text-accent mb-2">Featured</span>
+                  )}
+                  <h2 class="text-2xl font-bold text-stone-300 group-hover:text-accent transition-colors">
+                    {project.title}
+                  </h2>
+                </div>
+                <span class="font-mono text-xs text-stone-500">{project.year}</span>
+              </div>
+              <p class="text-stone-400 mb-6">{project.description}</p>
+              <div class="flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <span class="px-3 py-1 bg-charcoal rounded-full text-xs font-mono text-accent/80">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </a>
+        </ScrollReveal>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

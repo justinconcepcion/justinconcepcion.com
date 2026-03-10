@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScrollReveal from '../../components/ScrollReveal.vue';
+---
+
+<BaseLayout title="KeyBudget" description="KeyBudget — unified personal finance dashboard">
+  <section class="max-w-4xl mx-auto px-6 py-24">
+    <ScrollReveal client:visible>
+      <a href="/projects" class="font-mono text-accent text-sm hover:text-accent-light transition-colors">
+        &larr; Back to Projects
+      </a>
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-300 mt-8 mb-4">
+        KeyBudget
+      </h1>
+      <p class="font-mono text-xs text-stone-500 mb-8">2025 - Present</p>
+    </ScrollReveal>
+
+    <ScrollReveal client:visible>
+      <div class="bg-charcoal-light border border-charcoal-lighter rounded-xl aspect-video flex items-center justify-center mb-12">
+        <span class="text-stone-500 font-mono text-sm">Screenshot coming soon</span>
+      </div>
+    </ScrollReveal>
+
+    <div class="prose prose-invert max-w-none space-y-8">
+      <ScrollReveal client:visible>
+        <h2 class="text-xl font-bold text-stone-300 mb-4">Overview</h2>
+        <p class="text-stone-400 leading-relaxed">
+          KeyBudget is a unified personal finance dashboard that aggregates data from multiple
+          financial accounts into a single view. It connects to bank accounts via Plaid, tracks
+          crypto holdings through the Coinbase API, and provides real-time portfolio monitoring
+          with automated transaction categorization.
+        </p>
+      </ScrollReveal>
+
+      <ScrollReveal client:visible>
+        <h2 class="text-xl font-bold text-stone-300 mb-4">Architecture</h2>
+        <p class="text-stone-400 leading-relaxed">
+          The backend follows a layered architecture pattern with Spring Boot 3 and Java 21.
+          Authentication is handled via OAuth2 with JWT tokens and refresh token rotation.
+          The frontend is a Vue 3 SPA with Pinia stores, Axios interceptors for auth,
+          and Tailwind CSS for styling.
+        </p>
+      </ScrollReveal>
+
+      <ScrollReveal client:visible>
+        <h2 class="text-xl font-bold text-stone-300 mb-4">Tech Stack</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {[
+            'Java 21 (Corretto)',
+            'Spring Boot 3',
+            'Spring Security',
+            'Vue 3 + Pinia',
+            'PostgreSQL',
+            'Flyway Migrations',
+            'OAuth2 + JWT',
+            'Plaid API',
+            'Coinbase API',
+            'Maven',
+            'Tailwind CSS',
+            'GitHub Actions',
+          ].map((tech) => (
+            <div class="flex items-center gap-2 text-stone-400 text-sm">
+              <span class="text-accent text-xs">&#9656;</span>
+              {tech}
+            </div>
+          ))}
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal client:visible>
+        <h2 class="text-xl font-bold text-stone-300 mb-4">Links</h2>
+        <div class="flex gap-4">
+          <a
+            href="https://github.com/justinconcepcion/keybudget"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center px-4 py-2 border border-charcoal-lighter text-stone-300 text-sm font-medium rounded-lg hover:border-accent hover:text-accent transition-colors"
+          >
+            View on GitHub &rarr;
+          </a>
+        </div>
+      </ScrollReveal>
+    </div>
+  </section>
+</BaseLayout>

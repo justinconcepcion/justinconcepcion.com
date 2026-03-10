@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ScrollReveal from '../components/ScrollReveal.vue';
+---
+
+<BaseLayout title="About" description="About Justin Concepcion — Backend Engineer & Photographer">
+  <section class="max-w-4xl mx-auto px-6 py-24">
+    <ScrollReveal client:visible>
+      <p class="font-mono text-accent text-sm mb-4">About</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-300 mb-12">
+        A bit about me.
+      </h1>
+    </ScrollReveal>
+
+    <div class="grid md:grid-cols-3 gap-12">
+      <div class="md:col-span-2 space-y-6">
+        <ScrollReveal client:visible>
+          <p class="text-stone-400 text-lg leading-relaxed">
+            I'm a backend engineer who builds production systems with Java and Spring Boot.
+            By day, I work on enterprise applications with layered architectures, RESTful APIs,
+            and cloud infrastructure. By night, I photograph the city — street scenes, architecture,
+            and the quiet in-between moments.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal client:visible>
+          <p class="text-stone-400 text-lg leading-relaxed">
+            I believe in clean code, thoughtful architecture, and building things that last.
+            My approach to both engineering and photography is the same: patience, attention to
+            detail, and knowing when to keep it simple.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal client:visible>
+          <h2 class="font-mono text-accent text-sm mt-12 mb-6">Tech I Work With</h2>
+          <div class="grid grid-cols-2 gap-3">
+            {[
+              'Java 21', 'Spring Boot 3', 'Vue 3', 'TypeScript',
+              'PostgreSQL', 'AWS', 'Docker', 'Maven',
+              'OAuth2 / JWT', 'REST APIs', 'Tailwind CSS', 'Git',
+            ].map((tech) => (
+              <div class="flex items-center gap-2 text-stone-400 text-sm">
+                <span class="text-accent text-xs">&#9656;</span>
+                {tech}
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
+      </div>
+
+      <div class="md:col-span-1">
+        <ScrollReveal client:visible>
+          <div class="aspect-square bg-charcoal-light border border-charcoal-lighter rounded-xl overflow-hidden relative group">
+            <div class="absolute inset-0 flex items-center justify-center text-stone-500 font-mono text-sm">
+              Photo coming soon
+            </div>
+            <div class="absolute inset-0 border-2 border-accent/0 group-hover:border-accent/20 rounded-xl transition-all duration-300" />
+          </div>
+        </ScrollReveal>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ScrollReveal from '../../components/ScrollReveal.vue';
+import PhotoGrid from '../../components/PhotoGrid.vue';
+
+// Placeholder photos — will be replaced with Justin's actual photos
+const photos = [
+  { src: '/images/photography/placeholder-1.svg', alt: 'Street photography placeholder', width: 800, height: 1200 },
+  { src: '/images/photography/placeholder-2.svg', alt: 'Architecture placeholder', width: 1200, height: 800 },
+  { src: '/images/photography/placeholder-3.svg', alt: 'Urban landscape placeholder', width: 800, height: 800 },
+  { src: '/images/photography/placeholder-4.svg', alt: 'Street scene placeholder', width: 1200, height: 900 },
+  { src: '/images/photography/placeholder-5.svg', alt: 'Night photography placeholder', width: 800, height: 1100 },
+  { src: '/images/photography/placeholder-6.svg', alt: 'City detail placeholder', width: 1000, height: 800 },
+];
+---
+
+<BaseLayout title="Photography" description="Photography by Justin Concepcion — street, architecture, urban">
+  <section class="max-w-6xl mx-auto px-6 py-24">
+    <ScrollReveal client:visible>
+      <p class="font-mono text-accent text-sm mb-4">Photography</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-stone-300 mb-4">
+        Moments captured.
+      </h1>
+      <p class="text-stone-400 text-lg mb-12 max-w-xl">
+        Street photography, architecture, and the quiet in-between. Click any image to view full size.
+      </p>
+    </ScrollReveal>
+
+    <PhotoGrid client:load photos={photos} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroText from '../components/HeroText.vue';
+import ScrollReveal from '../components/ScrollReveal.vue';
+---
+
+<BaseLayout title="Home">
+  <!-- Hero -->
+  <section class="min-h-[80vh] flex items-center">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <p class="font-mono text-accent text-sm mb-6 opacity-0 animate-fade-in">Hi, my name is</p>
+      <HeroText client:load />
+      <p class="mt-8 text-stone-400 text-lg max-w-xl opacity-0 animate-fade-in-delayed">
+        I build robust backend systems with Spring Boot and capture moments through street photography.
+        Based in the US.
+      </p>
+      <div class="mt-10 flex gap-4 opacity-0 animate-fade-in-delayed-2">
+        <a
+          href="/projects"
+          class="inline-flex items-center px-6 py-3 bg-accent text-charcoal font-medium rounded-lg hover:bg-accent-light transition-colors"
+        >
+          View Projects
+        </a>
+        <a
+          href="/photography"
+          class="inline-flex items-center px-6 py-3 border border-charcoal-lighter text-stone-300 font-medium rounded-lg hover:border-accent hover:text-accent transition-colors"
+        >
+          Photography
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Section -->
+  <section class="max-w-6xl mx-auto px-6 py-16">
+    <ScrollReveal client:visible>
+      <h2 class="font-mono text-accent text-sm mb-8">Featured Project</h2>
+      <a href="/projects/keybudget" class="block group">
+        <div class="bg-charcoal-light border border-charcoal-lighter rounded-xl p-8 hover:border-accent/30 transition-all duration-300">
+          <div class="flex items-start justify-between mb-4">
+            <h3 class="text-2xl font-bold text-stone-300 group-hover:text-accent transition-colors">
+              KeyBudget
+            </h3>
+            <span class="font-mono text-xs text-stone-500">2025 - Present</span>
+          </div>
+          <p class="text-stone-400 mb-6 max-w-2xl">
+            A unified personal finance dashboard with financial account integrations. Built with
+            Spring Boot 3, Vue 3, and OAuth2 security. Features Plaid integration for bank accounts,
+            Coinbase API for crypto tracking, and real-time portfolio views.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {['Java 21', 'Spring Boot 3', 'Vue 3', 'OAuth2', 'Plaid API', 'PostgreSQL'].map((tech) => (
+              <span class="px-3 py-1 bg-charcoal rounded-full text-xs font-mono text-accent/80">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+      </a>
+    </ScrollReveal>
+  </section>
+</BaseLayout>
+
+<style>
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out 0.2s forwards;
+  }
+
+  .animate-fade-in-delayed {
+    animation: fade-in 0.6s ease-out 0.8s forwards;
+  }
+
+  .animate-fade-in-delayed-2 {
+    animation: fade-in 0.6s ease-out 1.2s forwards;
+  }
+</style>
